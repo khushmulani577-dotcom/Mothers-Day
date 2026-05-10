@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For The Best Mom ❤️</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Quicksand:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+        html, body { height: 100%; margin: 0; }
+        body { font-family: 'Quicksand', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        @keyframes float-heart {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(10deg); opacity: 1; }
+        }
+        @keyframes glow-pulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(255,182,193,0.5), 0 0 40px rgba(255,182,193,0.3); }
+            50% { text-shadow: 0 0 30px rgba(255,182,193,0.8), 0 0 60px rgba(255,182,193,0.5); }
+        }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes heart-burst {
+            0% { transform: scale(0) translateY(0); opacity: 1; }
+            100% { transform: scale(1.5) translateY(-80px); opacity: 0; }
+        }
+
+        .animate-float { animation: float-heart 3s ease-in-out infinite; }
+        .animate-glow { animation: glow-pulse 2s ease-in-out infinite; }
+        .animate-fade-up { animation: fade-up 0.8s ease-out forwards; opacity: 0; }
+        .animate-gradient { background-size: 200% 200%; animation: gradient-shift 8s ease infinite; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .masonry { columns: 2; column-gap: 12px; }
+        @media (min-width: 768px) { .masonry { columns: 3; column-gap: 16px; } }
+        @media (min-width: 1024px) { .masonry { columns: 4; column-gap: 20px; } }
+        .masonry-item { break-inside: avoid; margin-bottom: 12px; }
+        @media (min-width: 768px) { .masonry-item { margin-bottom: 16px; } }
+
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            animation: heart-burst 1.5s ease-out forwards;
+            z-index: 9999;
+            font-size: 24px;
+        }
+
+        .section-reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .section-reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .lightbox {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 10000; display: none; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 85%; object-fit: contain; border-radius: 12px; }
+
+        .dark-mode { background: #1a1118 !important; }
+        .dark-mode .glass-card { background: rgba(40, 25, 35, 0.8); border-color: rgba(255,182,193,0.2); }
+        .dark-mode .text-dark { color: #f5e6ec !important; }
+        .dark-mode .text-muted { color: #c9a0b0 !important; }
+
+        .surprise-popup {
+            position: fixed; inset: 0; z-index: 9998;
+            display: none; align-items: center; justify-content: center; padding: 20px;
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(5px);
+        }
+        .surprise-popup.active { display: flex; }
+    </style>
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF8F0',
+                        blush: '#FFE4E8',
+                        peach: '#FFDAB9',
+                        warmwhite: '#FFF5EE',
+                        rosegold: '#E8A0B4',
+                    }
+                }
+            }
+        }
+    </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto bg-cream">
+  <!-- Floating Hearts Background -->
+  <div id="floating-hearts" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+   <span class="absolute text-2xl animate-float" style="left:5%;top:20%;animation-delay:0s">💕</span> <span class="absolute text-xl animate-float" style="left:15%;top:60%;animation-delay:1s">🤍</span> <span class="absolute text-2xl animate-float" style="left:80%;top:30%;animation-delay:0.5s">💗</span> <span class="absolute text-xl animate-float" style="left:90%;top:70%;animation-delay:2s">🌸</span> <span class="absolute text-lg animate-float" style="left:50%;top:80%;animation-delay:1.5s">💖</span> <span class="absolute text-xl animate-float" style="left:70%;top:15%;animation-delay:0.8s">✨</span> <span class="absolute text-lg animate-float" style="left:30%;top:40%;animation-delay:2.5s">💕</span>
+  </div><!-- Dark/Light Mode Toggle --> <button id="theme-toggle" class="fixed top-4 right-4 z-50 glass-card p-3 rounded-full shadow-lg hover:scale-110 transition-transform"> <i data-lucide="sun" class="w-5 h-5 text-rosegold" id="theme-icon-sun"></i> <i data-lucide="moon" class="w-5 h-5 text-rosegold hidden" id="theme-icon-moon"></i> </button> <!-- Hero Section -->
+  <section class="relative min-h-full flex items-center justify-center px-6 py-20 overflow-hidden">
+   <div class="absolute inset-0 bg-gradient-to-br from-cream via-blush to-peach animate-gradient opacity-80"></div>
+   <div class="relative z-10 text-center max-w-2xl mx-auto">
+    <div class="mb-6">
+     <span class="text-5xl">🌸</span>
+    </div>
+    <h1 id="hero-title" class="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-dark animate-glow mb-6" style="color:#4a2c3d">For The Best Mom ❤️</h1>
+    <p id="hero-subtitle" class="text-lg md:text-xl text-muted leading-relaxed max-w-lg mx-auto animate-fade-up" style="color:#6b4c5a;animation-delay:0.3s">Aap har din, har raat sabke liye mehnat karti ho... ghar sambhaalti ho, hum sab ki parwa karti ho. Aap kabhi apne aap ke baare mein sochti ho? Isliye yeh website bas aapke liye banaya hai 🥰</p>
+    <div class="mt-10 animate-fade-up" style="animation-delay:0.6s">
+     <i data-lucide="chevron-down" class="w-8 h-8 mx-auto text-rosegold animate-bounce"></i>
+    </div>
+   </div>
+  </section><!-- Photo Gallery -->
+  <section class="px-4 md:px-8 lg:px-16 py-16 relative z-10 section-reveal">
+   <div class="text-center mb-10">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-dark" style="color:#4a2c3d">Humari Yaadein 💕</h2>
+    <p class="text-muted mt-2" style="color:#6b4c5a">Little memories, big happiness</p>
+   </div>
+   <div class="masonry max-w-6xl mx-auto">
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img1.jpeg" alt="Photo 1" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFE4E8'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img2.jpeg" alt="Photo 2" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFDAB9'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img3.jpeg" alt="Photo 3" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFF5EE'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img4.jpeg" alt="Photo 4" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFE4E8'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img5.jpeg" alt="Photo 5" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFF8F0'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img6.jpeg" alt="Photo 6" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFDAB9'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[120/119]"><img src="img7.jpeg" alt="Photo 7" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFF5EE'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img8.jpeg" alt="Photo 8" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFE4E8'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img9.jpeg" alt="Photo 9" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFF8F0'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img10.jpeg" alt="Photo 10" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFDAB9'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img11.jpeg" alt="Photo 11" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFF5EE'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+    <div class="masonry-item">
+     <div class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-[1.02] cursor-pointer gallery-img aspect-[3/4]"><img src="img12.jpeg" alt="Photo 12" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed:', this.src); this.style.background='#FFE4E8'; this.alt='Photo not loaded';">
+     </div>
+    </div>
+   </div>
+   <p class="text-center text-muted mt-6 text-sm" style="color:#6b4c5a">Best moments together 💕</p>
+  </section><!-- Everyday Moments Section -->
+  <section class="px-4 md:px-8 lg:px-16 py-16 relative z-10 section-reveal bg-gradient-to-b from-transparent to-blush">
+   <div class="max-w-3xl mx-auto">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-10" style="color:#4a2c3d">Jab Hum Sab Ko Notice Nahi Karte... ❤️</h2>
+    <div class="space-y-6">
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Subah 5 baje uthna:</span> Jab hum sab so rahe hote hain, aap kitchen mein already chai banati ho. Ghar mein aroma aata hai... aur hum sab ko pata hai aap already kaam kar rahi ho. Kitni baari baat hai na?</p>
+     </div>
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Raat ko khaana:</span> Aap sirf apne liye khaana nahi banati. Har ek ke taste ka socho, kisne kya pasand hai... aur sab ko satisfy karti ho. Aur jab khud khaati ho, toh akhir mein, jab baaki sab kha chuke ho. Ye kaunsa pyaar hai?</p>
+     </div>
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Jab koi beemar hota hai:</span> Toh aap uske paas baithti ho, medicine deti ho, aur baaki sab kaam bhi karती ho. Apna sleep bhool jati ho. Apna aaram bhool jati ho. Sirf parwa rehti hai... hamari.</p>
+     </div>
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Jab hum gussa karte hain:</span> Toh aap thodi deor chup rahhti ho, phir soft voice mein puchchhti ho "Theek ho na?" Kabhi bhi naraz nahi rehti. Aapka pyaar mein kabhi ego nahi hota. Aap sirf apne bachhon ko settle karna chahti ho.</p>
+     </div>
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Cake decorating:</span> Aapke talented hands se kitne beautiful cakes ban jaate hain! Lekin iska credit kabhi apne ko nahi dete. Bas khus ho jati ho ke sab ko pasand aaya. Aapka passion... aapki mehnat... sab kisi aur ko nahi malum.</p>
+     </div>
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Jab hum fail hote hain:</span> Toh aap kabhī ashamed nahi karti. Sirf ek tight hug deti ho aur bolti ho "Koi na, aap kar paoge." Aapka confidence hum ko hope deta hai. Ye unconditional love hota hai na?</p>
+     </div>
+     <div class="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+      <p class="text-lg leading-relaxed" style="color:#4a2c3d"><span class="font-semibold">Raat ko late tak waiting:</span> Jab koi late aata hai, aap kitchen light on rakhti ho, khaana warm rakhti ho. Aapki tension uske face pe clearly dikhta hai... lekin jaise hi wo aata hai, aap gussa karte hue bhi khaana de deti ho. Ye caring hoti hai.</p>
+     </div>
+    </div>
+    <div class="mt-10 p-8 glass-card rounded-2xl text-center border-2" style="border-color:#E8A0B4">
+     <p class="font-display text-2xl font-bold" style="color:#4a2c3d">Sabse bada pyaar toh ye hota hai...</p>
+     <p class="text-lg mt-4 leading-relaxed" style="color:#6b4c5a">Jo koi notice bhi na kare, aap fir bhi karti ho. Kabhi na kabhi socho apne aap ke baare mein bhi. Aap deserve karti ho sabse zyada pyaar, sabse zyada rest, sabse zyada happiness. 💕</p>
+    </div>
+   </div>
+  </section><!-- Appreciation Section -->
+  <section class="px-4 md:px-8 lg:px-16 py-16 relative z-10 section-reveal">
+   <div class="text-center mb-10">
+    <h2 class="font-display text-3xl md:text-4xl font-bold" style="color:#4a2c3d">Aapke Liye ❤️</h2>
+   </div>
+   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+    <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]">
+     <span class="text-3xl mb-3 block">💗</span>
+     <p class="font-medium" style="color:#4a2c3d">Thank you har choti cheez ke liye. Chai banane se lekar raat bhar waiting karne tak...</p>
+    </div>
+    <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]">
+     <span class="text-3xl mb-3 block">💪</span>
+     <p class="font-medium" style="color:#4a2c3d">Aap sach mein strongest ho. Koi nahi samjhta kitni taklif hoti hai, par aap hamesha smile karti ho.</p>
+    </div>
+    <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]">
+     <span class="text-3xl mb-3 block">🏠</span>
+     <p class="font-medium" style="color:#4a2c3d">Aapke bina ghar ghar nahi lagta. Aapka apna apartment bhi ghar sirf aapke wajah se lagta hai.</p>
+    </div>
+    <div class="glass-card rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all hover:scale-[1.02]">
+     <span class="text-3xl mb-3 block">😊</span>
+     <p class="font-medium" style="color:#4a2c3d">Aap sabko happy rakhti ho... apne aap ko bhool kar. Aaj apne liye chhoti si cheez karte hain.</p>
+    </div>
+   </div>
+  </section><!-- Surprise Buttons Section -->
+  <section class="px-4 md:px-8 lg:px-16 py-16 relative z-10 section-reveal">
+   <div class="text-center mb-10">
+    <h2 class="font-display text-3xl md:text-4xl font-bold" style="color:#4a2c3d">Surprises For You 🎁</h2>
+    <p class="text-muted mt-2" style="color:#6b4c5a">Har button mein kuch special hai...</p>
+   </div>
+   <div class="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
+    <button onclick="showSurprise(0)" class="glass-card px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105 font-medium" style="color:#4a2c3d">Thak gayi ho? 💖</button> <button onclick="showSurprise(1)" class="glass-card px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105 font-medium" style="color:#4a2c3d">Secret message kholo ✨</button> <button onclick="showSurprise(2)" class="glass-card px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105 font-medium" style="color:#4a2c3d">Virtual hug 🤍</button> <button onclick="showSurprise(3)" class="glass-card px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105 font-medium" style="color:#4a2c3d">Smile button 🌸</button> <button onclick="showSurprise(4)" class="glass-card px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all hover:scale-105 font-medium" style="color:#4a2c3d">Ek aur surprise… ✨</button>
+   </div>
+  </section><!-- Hidden Secret Section -->
+  <section id="secret-section" class="px-4 md:px-8 lg:px-16 py-20 relative z-10 text-center hidden">
+   <div class="max-w-2xl mx-auto">
+    <div class="glass-card rounded-3xl p-10 md:p-14 shadow-2xl">
+     <span class="text-5xl mb-6 block">💝</span>
+     <p id="secret-msg" class="font-display text-2xl md:text-3xl font-bold leading-relaxed" style="color:#4a2c3d">Life kitni bhi busy ho jaye, kitni bhi hard ho jaye... aap mere liye hamesha sabse special rahogi. Meri jeevan mein jo kuch accha hai, wo sab aapke wajah se hai. Thank you, and I love you infinity ❤️</p>
+     <div class="mt-8 flex justify-center gap-2">
+      <span class="text-2xl animate-float" style="animation-delay:0s">💕</span> <span class="text-2xl animate-float" style="animation-delay:0.3s">🌸</span> <span class="text-2xl animate-float" style="animation-delay:0.6s">💗</span> <span class="text-2xl animate-float" style="animation-delay:0.9s">✨</span> <span class="text-2xl animate-float" style="animation-delay:1.2s">💕</span>
+     </div>
+    </div>
+   </div>
+  </section><!-- Secret Unlock Button -->
+  <section class="px-4 py-10 relative z-10 text-center section-reveal">
+   <button id="unlock-btn" onclick="unlockSecret()" class="bg-gradient-to-r from-rosegold to-pink-300 text-white px-8 py-4 rounded-full shadow-xl hover:shadow-2xl transition-all hover:scale-105 font-semibold text-lg"> 🔒 Ek last secret… kholein? </button>
+  </section><!-- Final Quote Section -->
+  <section class="px-4 md:px-8 lg:px-16 py-20 relative z-10 text-center section-reveal">
+   <div class="max-w-3xl mx-auto">
+    <div class="glass-card rounded-3xl p-10 md:p-12 shadow-xl">
+     <p class="font-display text-2xl md:text-3xl font-bold italic mb-6" style="color:#4a2c3d">"Home sirf ek jagah nahi hoti... home woh hoti hai jahan mom hoti hai" ❤️</p>
+     <p class="text-lg leading-relaxed mb-8" style="color:#6b4c5a">Aap ghar ko ghar banati ho apne aap se. Aapka pyaar, aapka sacrifice, aapka love... sab mein ek magical feeling aati hai. Jo koi bhi aapke paas aata hai, wo warm mehsoos karata hai. Yeh sirf walls nahi, aap ho jo ghar banati ho.</p>
+     <div class="mt-10 pt-8 border-t-2" style="border-color:#E8A0B4">
+      <p class="text-lg font-semibold" style="color:#4a2c3d">Made with infinite love ❤️</p>
+      <p class="text-muted mt-2" style="color:#6b4c5a">From your child, sirf aapke liye</p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <div class="h-20"></div><!-- Surprise Popup -->
+  <div id="surprise-popup" class="surprise-popup" onclick="closeSurprise(event)">
+   <div class="glass-card rounded-3xl p-8 md:p-10 max-w-md w-full text-center shadow-2xl transform transition-all scale-95" id="surprise-content">
+    <span id="surprise-emoji" class="text-5xl mb-4 block"></span>
+    <p id="surprise-text" class="font-display text-xl md:text-2xl font-bold" style="color:#4a2c3d"></p><button onclick="closeSurprise()" class="mt-6 text-rosegold font-medium hover:underline">Close 💕</button>
+   </div>
+  </div><!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+   <div class="text-center text-white text-xl font-display">
+    📸 Add your photos here!
+   </div>
+  </div>
+  <script>
+    // Surprise messages
+    const surprises = [
+        { emoji: '💆‍♀️', text: 'Aapko khud ke liye rest nahi dete... toh hum de dete hain. Thoda so lo, thoda chhod do sab kaam. Aap deserve karti ho! 🌸' },
+        { emoji: '💌', text: 'Aap duniya ki best mom ho... aur yeh sirf kisi din ke liye nahi, har din, har pal. Kabhi mat bhoolna. 💕' },
+        { emoji: '🤗', text: 'Ek virtual hug bhari meri taraf se! Jab thak we live alag, yeh le. Aapka unconditional love hamara strength hai. 🤍' },
+        { emoji: '😊', text: 'Jab aap hasati ho toh ghar mein roshni aati hai. Aapki smile se sab thik ho jaata hai. Hamesha aise hee hasati raho! 🌸' },
+        { emoji: '✨', text: 'Thank you, thank you, thank you... har choti cheez ke liye, har badi sacrifice ke liye. Aap apni aakal se karte ho sab. Duniya mein koi aur nahi ho sakta aapke jaisa. ❤️' },
+    ];
+
+    function showSurprise(idx) {
+        const s = surprises[idx];
+        document.getElementById('surprise-emoji').textContent = s.emoji;
+        document.getElementById('surprise-text').textContent = s.text;
+        document.getElementById('surprise-popup').classList.add('active');
+        burstHearts();
+    }
+
+    function closeSurprise(e) {
+        if (e && e.target !== e.currentTarget && !e.target.closest('button')) return;
+        document.getElementById('surprise-popup').classList.remove('active');
+    }
+
+    function unlockSecret() {
+        const section = document.getElementById('secret-section');
+        section.classList.remove('hidden');
+        section.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('unlock-btn').textContent = '🔓 Unlocked! ❤️';
+        document.getElementById('unlock-btn').disabled = true;
+        burstHearts();
+    }
+
+    function burstHearts() {
+        for (let i = 0; i < 12; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'heart-particle';
+            heart.textContent = ['💕','💗','🌸','✨','💖','🤍'][Math.floor(Math.random() * 6)];
+            heart.style.left = (Math.random() * 80 + 10) + '%';
+            heart.style.top = (Math.random() * 60 + 20) + '%';
+            heart.style.animationDelay = (Math.random() * 0.5) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+    }
+
+    // Gallery lightbox
+    document.querySelectorAll('.gallery-img').forEach(img => {
+        img.addEventListener('click', () => {
+            document.getElementById('lightbox').classList.add('active');
+        });
+    });
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+
+    // Theme toggle
+    let isDark = false;
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+        isDark = !isDark;
+        document.body.classList.toggle('dark-mode', isDark);
+        document.getElementById('theme-icon-sun').classList.toggle('hidden', isDark);
+        document.getElementById('theme-icon-moon').classList.toggle('hidden', !isDark);
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+
+    // Element SDK
+    const defaultConfig = {
+        hero_title: 'For The Best Mom ❤️',
+        hero_subtitle: 'Aap har din sabke liye itni mehnat karti ho… bas isliye yeh choti si cheez sirf aapke liye ❤️',
+        secret_message: 'Life kitni bhi busy ho jaye… aap mere liye hamesha sabse special rahogi ❤️',
+        background_color: '#FFF8F0',
+        surface_color: '#FFFFFF',
+        text_color: '#4a2c3d',
+        primary_action_color: '#E8A0B4',
+        secondary_action_color: '#FFDAB9',
+        font_family: 'Quicksand',
+        font_size: 16
+    };
+
+    window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+            document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+            document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+            document.getElementById('secret-msg').textContent = config.secret_message || defaultConfig.secret_message;
+
+            const font = config.font_family || defaultConfig.font_family;
+            const size = config.font_size || defaultConfig.font_size;
+            document.body.style.fontFamily = `${font}, Quicksand, sans-serif`;
+            document.body.style.fontSize = size + 'px';
+
+            document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+        },
+        mapToCapabilities: (config) => ({
+            recolorables: [
+                { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+            ],
+            borderables: [],
+            fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+            fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } },
+        }),
+        mapToEditPanelValues: (config) => new Map([
+            ['hero_title', config.hero_title || defaultConfig.hero_title],
+            ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+            ['secret_message', config.secret_message || defaultConfig.secret_message],
+        ])
+    });
+
+    lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f97de4336168a7f',t:'MTc3ODQwNDgyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
